@@ -49,7 +49,7 @@ const AuthService = {
     const avail = await sb.rpc('bang_username_available', { name: username });
     if(avail.error) return _fail(_niceError(avail.error));
     if(avail.data === false) return _fail('Questo nome utente è già in uso.');
-    const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ username } } });
+    const { data, error } = await sb.auth.signUp({ email, password, options:{ data:{ username }, emailRedirectTo: 'https://galaknico.github.io/bangtheduel/'} });
     if(error) return _fail(_niceError(error));
     if(!data.session){
       // conferma email attiva: l'utente deve prima confermare
